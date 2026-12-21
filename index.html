@@ -25,11 +25,9 @@ body{display:flex;align-items:center;justify-content:center}
 // Format téléphone : plein écran sur un téléphone, cadre vertical 9:19,5 sur un ordinateur
 function ajuster(){
   var w=window.innerWidth,h=window.innerHeight,c=document.getElementById('cadre');
-  var ratio=390/844;                       // format téléphone ; plus étroit (téléphone très allongé) : on remplit tout l'écran
-  var hh=Math.min(h,2000), ww=Math.round(hh*ratio);
-  if(ww>w){ww=w;hh=h;}                      // écran plus étroit que le format : tout l'écran
-  else if(w/h<ratio){ww=w;hh=h;}
-  c.style.height=hh+'px';c.style.width=ww+'px';
+  // Téléphone (écran étroit) : le jeu remplit TOUT l'écran. Ordinateur / tablette : cadre vertical de téléphone.
+  if(w/h<0.7){c.style.width=w+'px';c.style.height=h+'px';}
+  else{var hh=Math.min(h,900);c.style.height=hh+'px';c.style.width=Math.round(hh*390/844)+'px';}
 }
 ajuster();window.addEventListener('resize',ajuster);window.addEventListener('orientationchange',function(){setTimeout(ajuster,200)});
 createUnityInstance(document.querySelector("#unity-canvas"),{
