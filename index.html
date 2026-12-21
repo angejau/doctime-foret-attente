@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>DocTime - La forêt de l'attente</title>
+<style>
+html,body{margin:0;padding:0;height:100%;background:#12301f;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;font-family:-apple-system,Helvetica,Arial,sans-serif}
+body{display:flex;align-items:center;justify-content:center}
+#cadre{position:relative;background:#231F20;overflow:hidden}
+#unity-canvas{width:100%;height:100%;display:block;background:#231F20}
+#chargement{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(#2f7040,#12301f);color:#fff;text-align:center}
+#chargement h1{font-size:34px;margin:0 0 8px}
+#chargement p{margin:0 0 24px;opacity:.85}
+#fond{width:60%;height:10px;background:rgba(255,255,255,.25);border-radius:5px;overflow:hidden}
+#barre{width:0;height:100%;background:#fff;transition:width .2s}
+</style>
+</head>
+<body>
+<div id="cadre"><canvas id="unity-canvas" tabindex="-1"></canvas>
+<div id="chargement"><h1>DocTime</h1><p>La forêt de l'attente<br>Chargement…</p><div id="fond"><div id="barre"></div></div></div></div>
+<script src="Build/WebGL.loader.js"></script>
+<script>
+// Format téléphone : plein écran sur un téléphone, cadre vertical 9:19,5 sur un ordinateur
+function ajuster(){
+  var w=window.innerWidth,h=window.innerHeight,c=document.getElementById('cadre');
+  var ratio=390/844;                       // format téléphone ; plus étroit (téléphone très allongé) : on remplit tout l'écran
+  var hh=Math.min(h,2000), ww=Math.round(hh*ratio);
+  if(ww>w){ww=w;hh=h;}                      // écran plus étroit que le format : tout l'écran
+  else if(w/h<ratio){ww=w;hh=h;}
+  c.style.height=hh+'px';c.style.width=ww+'px';
+}
+ajuster();window.addEventListener('resize',ajuster);window.addEventListener('orientationchange',function(){setTimeout(ajuster,200)});
+createUnityInstance(document.querySelector("#unity-canvas"),{
+  dataUrl:"Build/WebGL.data",frameworkUrl:"Build/WebGL.framework.js",codeUrl:"Build/WebGL.wasm",
+  streamingAssetsUrl:"StreamingAssets",companyName:"DefaultCompany",productName:"La foret de l attente",productVersion:"0.1.0"
+},function(p){document.getElementById('barre').style.width=(p*100)+'%';}).then(function(){
+  document.getElementById('chargement').style.display='none';
+}).catch(function(m){alert(m);});
+</script>
+</body>
+</html>
