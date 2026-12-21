@@ -32,7 +32,7 @@ function ajuster(){
 ajuster();window.addEventListener('resize',ajuster);window.addEventListener('orientationchange',function(){setTimeout(ajuster,200)});
 createUnityInstance(document.querySelector("#unity-canvas"),{
   dataUrl:"Build/WebGL.data",frameworkUrl:"Build/WebGL.framework.js",codeUrl:"Build/WebGL.wasm",
-  streamingAssetsUrl:"StreamingAssets",companyName:"DefaultCompany",productName:"La foret de l attente",productVersion:"0.1.0"
+  streamingAssetsUrl:"StreamingAssets",devicePixelRatio:1,matchWebGLToCanvasSize:true,companyName:"DefaultCompany",productName:"La foret de l attente",productVersion:"0.1.0"
 },function(p){document.getElementById('barre').style.width=(p*100)+'%';}).then(function(){
   document.getElementById('chargement').style.display='none';
 }).catch(function(m){alert(m);});
